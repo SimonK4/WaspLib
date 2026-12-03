@@ -5,15 +5,15 @@ TFishingHandler is a full color fishing bot that is highly customizable.
 
 {$DEFINE WL_FISHING_HANDLER_INCLUDED}
 {$IFNDEF WL_MAIN}
-  {$I WaspLib/main.simba}
+  {$I WaspLib/osr.simba}
 {$ENDIF}
 
 type
-  EFishingType = (NET, BIG_NET, BAIT, LURE, BARBARIAN_ROD,  CAGE, HARPOON, KARAMBWAN);
+  ERSFishingType = (NET, BIG_NET, BAIT, LURE, BARBARIAN_ROD,  CAGE, HARPOON, KARAMBWAN);
 
   TFishingHandler = record(TSRLBaseRecord)
-    Tool, Bait: TItem;
-    FishingType: EFishingType;
+    Tool, Bait: TRSItem;
+    FishingType: ERSFishingType;
 
     Option: String;
     CurrentSpot: TPoint;
@@ -55,15 +55,15 @@ begin
   Self.DisableDebugging := True;
 end;
 
-procedure TFishingHandler.Setup(fishType: EFishingType; timerLength: Int32 = 30000);
+procedure TFishingHandler.Setup(fishType: ERSFishingType; timerLength: Int32 = 30000);
 var
   found: Boolean;
-  baits: TItemArray;
+  baits: TRSItemArray;
 begin
   Self.FishingType := fishType;
 
   case fishType of
-    EFishingType.NET:
+    ERSFishingType.NET:
       begin
         baits := [];
         Self.Tool := 'Small fishing net';
@@ -71,7 +71,7 @@ begin
         Self.LeftClick := True;
       end;
 
-    EFishingType.BIG_NET:
+    ERSFishingType.BIG_NET:
       begin
         baits := [];
         Self.Tool := 'Big fishing net';
@@ -79,7 +79,7 @@ begin
         Self.LeftClick := False;
       end;
 
-    EFishingType.BAIT:
+    ERSFishingType.BAIT:
       begin
         baits := ['Fishing bait', 'Sandworms'];
         Self.Tool := 'Fishing rod';
@@ -87,7 +87,7 @@ begin
         Self.LeftClick := False;
       end;
 
-    EFishingType.LURE:
+    ERSFishingType.LURE:
       begin
         baits := ['Feather', 'Stripy feather'];
         Self.Tool := 'Fly fishing rod';
@@ -95,7 +95,7 @@ begin
         Self.LeftClick := True;
       end;
 
-    EFishingType.BARBARIAN_ROD:
+    ERSFishingType.BARBARIAN_ROD:
       begin
         baits := ['Fishing bait', 'Feather', 'Fish offcuts'];
         Self.Tool := 'Barbarian rod';
@@ -103,7 +103,7 @@ begin
         Self.LeftClick := True;
       end;
 
-    EFishingType.CAGE:
+    ERSFishingType.CAGE:
       begin
         baits := [];
         Self.Tool := 'Lobster pot';
@@ -111,7 +111,7 @@ begin
         Self.LeftClick := True;
       end;
 
-    EFishingType.HARPOON:
+    ERSFishingType.HARPOON:
       begin
         baits := [];
         Self.Tool := 'Harpoon';
@@ -119,7 +119,7 @@ begin
         Self.LeftClick := False;
       end;
 
-    EFishingType.KARAMBWAN:
+    ERSFishingType.KARAMBWAN:
       begin
         baits := ['Raw karambwanji'];
         Self.Tool := 'Karambwan vessel';
@@ -141,7 +141,7 @@ begin
       TerminateScript('Missing bait.');
   end;
 
-  if fishType = EFishingType.HARPOON then
+  if fishType = ERSFishingType.HARPOON then
   begin
     if not Inventory.ContainsAny(['Harpoon', 'Barb-tail harpoon', 'Dragon harpoon', 'Infernal harpoon', 'Crystal harpoon']) and
        not Equipment.ContainsAny(['Barb-tail harpoon', 'Dragon harpoon', 'Infernal harpoon', 'Crystal harpoon']) then
@@ -621,7 +621,7 @@ var
   wasFacingWater, redClicked: Boolean;
   circle: TCircle;
   upText: String;
-  option: TChooseOption_Option;
+  option: TRSChooseOption_Option;
   i, tmp: Int32;
 begin
   if (atpa = []) or Inventory.IsFull() then

@@ -1,6 +1,6 @@
 {$DEFINE SKUNK_TELEPORTSV2}
 {$IFNDEF WL_MAIN}
-  {$I WaspLib/main.simba}
+  {$I WaspLib/osr.simba}
 {$ENDIF}
 
 {$IFNDEF SKUNK_TELEPORT_UTILS}
@@ -275,16 +275,16 @@ begin
   RSTeleportsV2.NEXUS_ANNAKARL := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Annakarl', [3800, 36870]);
   RSTeleportsV2.NEXUS_APE_ATOLL_DUNGEON := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Ape Atoll Dungeon', [0, 0]);
   RSTeleportsV2.NEXUS_ARCEUUS_LIBRARY := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Arceuus Library', [2144, 37320]);
-  RSTeleportsV2.NEXUS_ARDOUGNE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Ardougne', [6565, 37207]);
+  RSTeleportsV2.NEXUS_ARDOUGNE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Ardougne', [6551, 37205]]);
   RSTeleportsV2.NEXUS_BARROWS := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Barrows', [4077, 37197]);
   RSTeleportsV2.NEXUS_BATTLEFRONT := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Battlefront', [1861, 37321]);
-  RSTeleportsV2.NEXUS_CAMELOT := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Camelot', [6933, 37963]);
-  RSTeleportsV2.NEXUS_SEERS_VILLAGE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Seers Village', [6816, 37929]);
+  RSTeleportsV2.NEXUS_CAMELOT := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Camelot', [6937, 36518]);
+  RSTeleportsV2.NEXUS_SEERS_VILLAGE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Seers Village', [6809, 36486]);
   RSTeleportsV2.NEXUS_CARRALLANGER := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Carrallangar', [3669, 37067]);
   RSTeleportsV2.NEXUS_CATHERBY := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Catherby', [3314, 37549]);
   RSTeleportsV2.NEXUS_CEMETERY := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Cemetery', [3490, 37713]);
   RSTeleportsV2.NEXUS_DRAYNOR_MANOR := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Draynor Manor', [3620, 37334]);
-  RSTeleportsV2.NEXUS_FALADOR := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Falador', [7769, 37211]);
+  RSTeleportsV2.NEXUS_FALADOR := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Falador', [7765, 36909]);
   RSTeleportsV2.NEXUS_FENKENSTRAINS_CASTLE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Fenkenstrains Castle', [10095, 37315]);
   RSTeleportsV2.NEXUS_FISHING_GUILD := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Fishing Guild', [3124, 37373]);
   RSTeleportsV2.NEXUS_GHORROCK := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Ghorrock', [3489, 37772]);
@@ -298,7 +298,7 @@ begin
   RSTeleportsV2.NEXUS_LUNAR_ISLE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Lunar Isle', [3490, 37713]);
   RSTeleportsV2.NEXUS_SALVE_GRAVEYARD := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Salve Graveyard', [9634, 37584]);
   RSTeleportsV2.NEXUS_VARROCK := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Varrock', [8752, 36722]);
-  RSTeleportsV2.NEXUS_GRAND_EXCHANGE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Grand Exchange', [8552, 36566]);
+  RSTeleportsV2.NEXUS_GRAND_EXCHANGE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Grand Exchange', [8564, 36519]);
   RSTeleportsV2.NEXUS_TROLL_STRONGHOLD := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Troll Stronghold', [3356, 37373]);
   RSTeleportsV2.NEXUS_WATCHTOWER := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Watchtower', [6094, 37370]);
   RSTeleportsV2.NEXUS_YANILLE := setupTeleportLocation(ETeleportType.PORTAL_NEXUS, 'Yanille', [6142, 37393]);
@@ -328,10 +328,10 @@ begin
   RSTeleportsV2.MINIGAME_TZHAAR_FIGHT_PIT := setupTeleportLocation(ETeleportType.MINIGAME, "tzhaar fight pit", [0, 0], False);
   RSTeleportsV2.VARROCK := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Varrock", 25, [8752, 36722]);
   RSTeleportsV2.LUMBRIDGE := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Lumbridge", 31, [8794, 37356]);
-  RSTeleportsV2.FALADOR := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Falador", 37, [7769, 37211]);
-  RSTeleportsV2.CAMELOT := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Camelot", 45, [6933, 37963]);
-  RSTeleportsV2.CAMELOT_BANK := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Camelot Bank", 45, [6816, 37929]);
-  RSTeleportsV2.ARDOUGNE := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Ardougne", 51, [6565, 37207]);
+  RSTeleportsV2.FALADOR := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Falador", 37, [7765, 36909]);
+  RSTeleportsV2.CAMELOT := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Camelot", 45, [6937, 36518]);
+  RSTeleportsV2.CAMELOT_BANK := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Camelot Bank", 45, [6806, 36470]);
+  RSTeleportsV2.ARDOUGNE := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Ardougne", 51, [6551, 37205]);
   RSTeleportsV2.WATCHTOWER := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Watchtower", 58, [6094, 37370]);
   RSTeleportsV2.WATCHTOWER_YANILLE := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Watchtower Yanille", 58, [6142, 37393]);
   RSTeleportsV2.TROLLHEIM := setupTeleportLocation(ETeleportType.NORMAL_MAGIC, "Trollheim", 61, [7469, 35685]);
@@ -386,7 +386,7 @@ begin
   RSTeleportsV2.DRAYNOR_VILLAGE := setupTeleportLocation(ETeleportType.JEWELLERY, "Amulet of Glory" , "Draynor Village", [8322, 37322]);
   RSTeleportsV2.AL_KHARID := setupTeleportLocation(ETeleportType.JEWELLERY, "Amulet of Glory" , "Al Kharid", [9072, 37382]);
   RSTeleportsV2.MISCELLANIA := setupTeleportLocation(ETeleportType.JEWELLERY, "Ring of Wealth" , "Miscellania", [7150, 37342]);
-  RSTeleportsV2.GRAND_EXCHANGE := setupTeleportLocation(ETeleportType.JEWELLERY, "Ring of Wealth" , "Grand Exchange", [8552, 36566]);
+  RSTeleportsV2.GRAND_EXCHANGE := setupTeleportLocation(ETeleportType.JEWELLERY, "Ring of Wealth" , "Grand Exchange", [8564, 36519]);
   RSTeleportsV2.FALADOR_PARK := setupTeleportLocation(ETeleportType.JEWELLERY, "Ring of Wealth" , "Falador Park", [7894, 37255]);
   RSTeleportsV2.DONDAKAN := setupTeleportLocation(ETeleportType.JEWELLERY, "Ring of Wealth" , "Dondakan", [3343, 44178]);
   RSTeleportsV2.SLAYER_TOWER := setupTeleportLocation(ETeleportType.JEWELLERY, "Slayer Ring" , "Slayer Tower", [9596, 37280]);

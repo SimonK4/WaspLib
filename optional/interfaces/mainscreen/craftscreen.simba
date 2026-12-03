@@ -218,7 +218,6 @@ function TRSCraftScreen.CanCraftItem(CraftItem: ERSCraftItem): Boolean;
 const
   GOLD_COLOR = 2806763;
 var
-  Boxes: TBoxArray;
   TPA: TPointArray;
 begin
   if not Self.IsOpen() then Exit;

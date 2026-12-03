@@ -478,34 +478,34 @@ procedure TSettingsHandler.FixScreenPostResolutionChange();
 Redraws the debug back buffer for a period after a resolution or client mode change.
 Used to stabilize the display following a switch to fixed mode.
 *)
-procedure TSettingsHandler.FixScreenPostResolutionChange();
+procedure tSettingsHandler.FixScreenPostResolutionChange();
 var
   W, H: Int32;
-  R_EIOS: Pointer;
-  Bmp: TMufasaBitmap;
-  countdown: TCountDown;
+  R_EIOS : Pointer := RSClient.RemoteInput.EIOS;
+  ScriptEndCountdown :TCountDown;
+  Bmp, BackBuffer: TMufasaBitmap;
 begin
-  R_EIOS := RSClient.RemoteInput.EIOS;
-  GetClientDimensions(W, H);
+  GetClientDimensions(w, h);
 
-  Self.BackBuffer.Init();
-  Self.BackBuffer.SetPersistentMemory(PtrUInt(EIOS_GetDebugImageBuffer(R_EIOS)), W, H);
-  Self.BackBuffer.Rectangle([0, 0, W - 1, H - 1], $00);
-  Self.BackBuffer.SetFontAntialiasing(False);
-  Self.BackBuffer.SetFontSize(13);
+  BackBuffer.Init;
+  BackBuffer.SetPersistentMemory(PtrUInt(EIOS_GetDebugImageBuffer(R_EIOS)), W, H);
+  BackBuffer.Rectangle([0, 0, W - 1, H - 1], $00);
+  BackBuffer.setFontAntialiasing(False);
+  BackBuffer.setFontSize(13);
   EIOS_SetGraphicsDebugging(R_EIOS, True);
 
-  countdown.Setup(1500);
-  countdown.Restart();
+  ScriptEndCountdown.Setup(1500);
+  ScriptEndCountdown.Restart();
 
-  while not countdown.IsFinished() do
+  While not ScriptEndCountdown.IsFinished() do
   begin
     GetClientDimensions(W, H);
-    Self.BackBuffer.ResetPersistentMemory();
-    Self.BackBuffer.SetPersistentMemory(PtrUInt(EIOS_GetDebugImageBuffer(R_EIOS)), W, H);
+    BackBuffer.ResetPersistentMemory;
+    BackBuffer.SetPersistentMemory(PtrUInt(EIOS_GetDebugImageBuffer(R_EIOS)), W, H);
+
     Bmp := GetMufasaBitmap(BitmapFromClient(0, 0, W - 1, H - 1));
-    Self.BackBuffer.DrawBitmap(Bmp, [0, 0]);
-    Bmp.Free();
+    BackBuffer.DrawBitmap(Bmp, [0, 0]);
+    Bmp.Free;
   end;
 end;
 

@@ -1,6 +1,6 @@
 {$DEFINE SKUNK_TELEPORT_UTILS}
 {$IFNDEF WL_MAIN}
-  {$I WaspLib/main.simba}
+  {$I WaspLib/osr.simba}
 {$ENDIF}
 
 type
@@ -30,33 +30,33 @@ type
     worldPoint: TPoint;
     teleportType: ETeleportType;
     magicLevel: Int32;
-    item: TItem;
-    items: TItemArray;
+    item: TRSItem;
+    items: TRSItemArray;
     destination: String;
     dispatcherRing: Boolean;
     interfaceHotkey: String;
   end;
 
   TTeleportJewellery = record
-    unchargedName: TItem;
-    chargedNames: TItemArray;
+    unchargedName: TRSItem;
+    chargedNames: TRSItemArray;
   end;
 
   TDiaryTeleportItem = record
-    baseItem: TItem;
-    numberedItems: TItemArray;
+    baseItem: TRSItem;
+    numberedItems: TRSItemArray;
   end;
 
 var
   TeleportJewellery: array of TTeleportJewellery;
 
-function setupTeleportJewellery(unchargedName: TItem; chargedName: TItem): TTeleportJewellery;
+function setupTeleportJewellery(unchargedName: TRSItem; chargedName: TRSItem): TTeleportJewellery;
 begin
   result.unchargedName := unchargedName;
   result.chargedNames := chargedName.GetArray();
 end;
 
-function setupDiaryTeleportItem(baseItem: TItem): TDiaryTeleportItem;
+function setupDiaryTeleportItem(baseItem: TRSItem): TDiaryTeleportItem;
 var
   i: Int32;
 begin
@@ -71,7 +71,7 @@ begin
   Result := [worldPoint, teleportType, level, '', [], destination, False, interfaceKey];
 end;
 
-function setupTeleportLocation(teleportType: ETeleportType; item: TItem; destination: String; worldPoint: TPoint; interfaceKey: String = ''): TTeleportLocation; overload;
+function setupTeleportLocation(teleportType: ETeleportType; item: TRSItem; destination: String; worldPoint: TPoint; interfaceKey: String = ''): TTeleportLocation; overload;
 begin
   Result := [worldPoint, teleportType, 0, item, [], destination, False, interfaceKey];
 end;
@@ -81,7 +81,7 @@ begin
   Result := [worldPoint, teleportType, 0, '', [], destination, dispatcherRing, ''];
 end;
 
-function setupTeleportLocation(teleportType: ETeleportType; items: TItemArray; destination: String; worldPoint: TPoint): TTeleportLocation; overload;
+function setupTeleportLocation(teleportType: ETeleportType; items: TRSItemArray; destination: String; worldPoint: TPoint): TTeleportLocation; overload;
 begin
   Result := [worldPoint, teleportType, 0, '', items, destination, False, ''];
 end;
@@ -140,7 +140,7 @@ begin
   ];
 end;
 
-function getChargedJewelleryNames(unchargedName: TItem): TItemArray;
+function getChargedJewelleryNames(unchargedName: TRSItem): TRSItemArray;
 var
   i: Int32;
 begin
@@ -154,7 +154,7 @@ begin
   raise unchargedName + ' does not match any jewellery in getTeleportJewellery';
 end;
 
-function getNumberedDiaryItems(baseItem: TItem): TItemArray;
+function getNumberedDiaryItems(baseItem: TRSItem): TRSItemArray;
 var
   diaryTeleport: TDiaryTeleportItem;
 begin
