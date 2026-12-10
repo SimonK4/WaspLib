@@ -494,19 +494,10 @@ Inventory.HoverSlot(5);
 Antiban.Click(MOUSE_LEFT);
 ```
 *)
-procedure TAntiban.BioClick(button: Int32; max: Int32 = 3);
-var
-  i: Int32;
+procedure TAntiban.BioClick(button: Int32; max: Int32 = 3); override;
 begin
   Mouse.Click(button);
-  if Random() > Self.GetUniqueDouble(0.08, 0.05, 0.1) then
-    Exit;
-
-  for i := 0 to Self.GetUniqueInt(2, 1, max) do
-  begin
-    Mouse.Click(Mouse.Position(), button);
-    System.Wait(0, 100, wdLeft);
-  end;
+  exit();
 end;
 
 function TAntiban.BioYellowClick(button: Int32; max: Int32 = 3): Boolean;
