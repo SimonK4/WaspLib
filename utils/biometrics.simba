@@ -494,7 +494,7 @@ Inventory.HoverSlot(5);
 Antiban.Click(MOUSE_LEFT);
 ```
 *)
-procedure TAntiban.BioClick(button: Int32; max: Int32 = 3);
+procedure TAntiban.BioClick({$H-}button: Int32; max: Int32 = 3{$H-});
 begin
   Mouse.Click(button);
   exit();
