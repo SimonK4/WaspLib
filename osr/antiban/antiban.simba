@@ -634,8 +634,6 @@ begin
   Self.HoverMSTile(ERSMinimapDot.ITEM);
 end;
 
-
-
 procedure TAntiban.SetupTasks();
 begin
   if Self.Tasks <> [] then Exit;
@@ -643,7 +641,8 @@ begin
   if WLSettings.GetObject('antiban').getJSONObject('tasks').getBoolean('camera') then
   begin
     Self.AddTask(3  * ONE_MINUTE, @Self.AdjustZoom, 0.33);
-    Self.AddTask(7  * ONE_MINUTE, @Self.RandomPOVTask, 0.33);
+    Self.AddTask(10  * ONE_MINUTE, @Self.RandomPOVTask, 0.33);
+    Self.AddTask(10  * ONE_MINUTE, @Self.RandomRotate, 0.33);
   end;
 
   if WLSettings.GetObject('antiban').getJSONObject('tasks').getBoolean('mouse') then
@@ -753,11 +752,6 @@ end;
 function TAntiban.DoAntiban(checkBreaks: Boolean = True; checkSleeps: Boolean = True): Boolean; override;
 begin
   WL.Activity.Pause();
-  APIClient.Timer.Pause();
-
   Result := inherited();
-
   WL.Activity.Resume();
-  APIClient.TimeStamp += (GetTickCount() - APIClient.Timer.Paused);
-  APIClient.Timer.Resume();
 end;
