@@ -1419,6 +1419,8 @@ begin
     Result.SetItemIndex(WLSettings.GetInt('bank_map'))
   else
     Result.SetItemIndex(8);
+  Result.SetWidth(tcontrol.AdjustToDPI(150));
+
   Result.ComboBox.SetOnChange(@Self._BankOnChangeV2);
 end;
 
